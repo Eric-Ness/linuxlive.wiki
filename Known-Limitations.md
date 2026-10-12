@@ -4,7 +4,7 @@ linuxlive is early. Everything below is known; nothing here needs reporting agai
 
 | Limitation | What it means for you |
 | --- | --- |
-| **No installer** | The ISOs are live only. You can't install your distro to a disk yet. Fedora's KDE welcome window even offers an installer that isn't there. Installers (Calamares on Ubuntu, `bootc install` on Fedora) are planned. |
+| **No installer** | The ISOs are live only. You can't install your distro to a disk yet. Installers (Calamares on Ubuntu, `bootc install` on Fedora) are planned. |
 | **Nothing is saved** | There's no persistent storage. Files, settings and apps added in the live session are gone after shutdown. |
 | **64-bit Intel and AMD only** | No ARM builds. Macs with Apple silicon can't boot the ISOs. |
 | **Customisation is desktop, apps and branding** | You can't choose the kernel, add distribution packages, change default settings beyond the branding, or bundle your own scripts or files. Kernel choice and shared scripts are planned. |
@@ -26,11 +26,8 @@ linuxlive is early. Everything below is known; nothing here needs reporting agai
 
 | Problem | Affects | Harm |
 | --- | --- | --- |
-| A "Software updates available" notification pops up. | Ubuntu GNOME | Cosmetic. Updating a live session is pointless, since it's lost at shutdown. |
-| `casper-md5check.service` fails, because the ISO has no `md5sum.txt` for the medium check. | Ubuntu | None: the system works. It shows up in `systemctl --failed`. Writing `md5sum.txt` into Ubuntu ISOs would fix it. |
-| `plymouth-start.service` is reported as failed. The cause isn't known yet. | Fedora Cinnamon | None seen: the session starts normally. |
-| `mcelog.service` fails in QEMU, which doesn't emulate machine-check hardware. | Fedora, in virtual machines | None. |
-| An occasional SELinux denial early in boot (systemd reading a uevent socket opened before the policy loaded). It appeared in 3 of 7 Fedora KDE CI runs. | Fedora | None seen; it looks like a harmless race, but that isn't confirmed. |
+| `plymouth-start.service` was reported as failed once. It hasn't happened since, and the build now fails if any system service fails. The cause isn't known. | Fedora Cinnamon | None seen: the session started normally. |
+| An occasional SELinux denial early in boot (systemd reading a uevent socket opened before the policy loaded). It appeared in 3 of 7 Fedora KDE CI runs up to 2026-10-11. | Fedora | None seen; it looks like a harmless race, but that isn't confirmed. |
 | The boot splash may show as a text screen with your distro's name instead of your logo. | VirtualBox, Ubuntu | Cosmetic. It happens when early graphics aren't available. |
 | The initramfs is about 265 MB, because one image serves both live and installed boots. | Fedora | Boots take a little longer to load. |
 

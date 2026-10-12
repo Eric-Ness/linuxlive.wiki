@@ -29,7 +29,7 @@ concurrency:
 
 jobs:
   build:
-    uses: Eric-Ness/linuxlive/.github/workflows/build.yml@v0.1.1
+    uses: Eric-Ness/linuxlive/.github/workflows/build.yml@v0.1.2
     with:
       spec: linuxlive.yaml
 ```
@@ -38,7 +38,7 @@ Every push to `main` builds, except one that only changes `README.md`. **Run wor
 
 ### Versions
 
-`@v0.1.1` picks the release of linuxlive to build with. It fixes both the workflow and the pipeline it runs, so a build stays reproducible until you change it. To move to a newer release, change the tag in `.github/workflows/build.yml` and commit. The [releases page](https://github.com/Eric-Ness/linuxlive/releases) lists what changed.
+`@v0.1.2` picks the release of linuxlive to build with. It fixes both the workflow and the pipeline it runs, so a build stays reproducible until you change it. To move to a newer release, change the tag in `.github/workflows/build.yml` and commit. The [releases page](https://github.com/Eric-Ness/linuxlive/releases) lists what changed.
 
 ### Workflow inputs
 
@@ -64,7 +64,7 @@ jobs:
       fail-fast: false
       matrix:
         spec: [kiosk.yaml, classroom.yaml]
-    uses: Eric-Ness/linuxlive/.github/workflows/build.yml@v0.1.1
+    uses: Eric-Ness/linuxlive/.github/workflows/build.yml@v0.1.2
     with:
       spec: ${{ matrix.spec }}
 ```
@@ -83,7 +83,7 @@ The reusable workflow runs one job, `build`, on an Ubuntu 24.04 runner with KVM:
 4. **Assemble ISO**: `assemble-iso.sh` installs the Flatpak apps and writes the hybrid ISO.
 5. **Inspect ISO**: `python -m linuxlive inspect-iso` records its boot structures.
 6. **Boot tests**: `boottest.py` boots the ISO in QEMU in five modes. The first mode waits for the desktop and takes screenshots. If the first boot never reaches the running system, the other four are skipped.
-7. **Verify**: `python -m linuxlive verify-results` checks the results against the spec. The ISO must have both boot catalogs, the USB partition tables and the boot files. Every boot must reach the running system with the right firmware, Secure Boot on only in the Secure Boot mode, and your distro's name. The desktop must start with the right desktop shell, name, id, version and boot splash, your Flatpak apps must be installed, and your wallpaper's colour must be on screen.
+7. **Verify**: `python -m linuxlive verify-results` checks the results against the spec. The ISO must have both boot catalogs, the USB partition tables and the boot files. Every boot must reach the running system with the right firmware, Secure Boot on only in the Secure Boot mode, and your distro's name. The desktop must start with the right desktop shell, name, id, version and boot splash, your Flatpak apps must be installed, and your wallpaper's colour must be on screen. No system service may fail, the live session must start no update notifiers, and on Ubuntu every checksum in the ISO's `md5sum.txt` must match.
 8. **Summary**: the run's summary page says whether it passed and lists every check.
 
 | Mode | Firmware | Started from |
@@ -117,7 +117,7 @@ You can re-run the verifier on your own computer, on any OS, against a downloade
 python -m linuxlive verify-results --spec ../my-distro/linuxlive.yaml --results results-my-distro
 ```
 
-It prints a `PASS` or `FAIL` line for each check (about 45 of them) and ends with `VERIFY OK` when all pass. Add `--check iso,boot` to skip the desktop checks, or `--expect-commit <sha>` to confirm the results come from a particular commit.
+It prints a `PASS` or `FAIL` line for each check (about 55 of them) and ends with `VERIFY OK` when all pass. Add `--check iso,boot` to skip the desktop checks, or `--expect-commit <sha>` to confirm the results come from a particular commit.
 
 ## The fork route
 
