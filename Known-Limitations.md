@@ -26,7 +26,6 @@ linuxlive is early. Everything below is known; nothing here needs reporting agai
 
 | Problem | Affects | Harm |
 | --- | --- | --- |
-| Some upstream logos remain: the app grid button in the GNOME dock, and the application launcher icon in Fedora's KDE panel. | Ubuntu GNOME, Fedora KDE | Cosmetic. |
 | A "Software updates available" notification pops up. | Ubuntu GNOME | Cosmetic. Updating a live session is pointless, since it's lost at shutdown. |
 | `casper-md5check.service` fails, because the ISO has no `md5sum.txt` for the medium check. | Ubuntu | None: the system works. It shows up in `systemctl --failed`. Writing `md5sum.txt` into Ubuntu ISOs would fix it. |
 | `plymouth-start.service` is reported as failed. The cause isn't known yet. | Fedora Cinnamon | None seen: the session starts normally. |
@@ -37,4 +36,4 @@ linuxlive is early. Everything below is known; nothing here needs reporting agai
 
 ## Planned
 
-Roughly in order: downloadable example ISOs on linuxlive.com, installers for both bases, removing the remaining upstream logos, presets (ready-made app sets), and accounts on linuxlive.com so people can publish their distros to its Library. Kernel and init choice come later.
+Roughly in order: downloadable example ISOs on linuxlive.com, installers for both bases, presets (ready-made app sets), and accounts on linuxlive.com so people can publish their distros to its Library. Kernel and init choice come later.

@@ -21,7 +21,7 @@ branding:
   accent_color: "#e0661f"
 ```
 
-The name appears in the boot menu, on the boot splash, in the About screen and in `/etc/os-release`. The wallpaper is the desktop background, and the logo replaces the boot splash logo and, on Cinnamon, the menu button.
+The name appears in the boot menu, on the boot splash, in the About screen and in `/etc/os-release`. The wallpaper is the desktop background, and the logo replaces the boot splash logo, the KDE launcher and, on Cinnamon, the menu button.
 
 ## Pick your route
 

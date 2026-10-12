@@ -109,7 +109,7 @@ The list lives in [`linuxlive/data/catalog.yaml`](https://github.com/Eric-Ness/l
 | Field | Required | What it is | Rules |
 | --- | --- | --- | --- |
 | `wallpaper` | yes | The desktop background. | PNG or JPEG, at least 1280×720 pixels. |
-| `logo` | yes | Your logo on the boot splash, as the system logo that About screens read from `/etc/os-release`, on GNOME's login screen and, on Cinnamon, as the menu button. | A square PNG of exactly 128, 256 or 512 pixels. |
+| `logo` | yes | Your logo on the boot splash, as the system logo that About screens read from `/etc/os-release`, on GNOME's login screen, and as the KDE application launcher and the Cinnamon menu button. | A square PNG of exactly 128, 256 or 512 pixels. |
 | `accent_color` | no | The highlight colour. KDE uses it exactly. GNOME picks the nearest of its built-in accent colours. Cinnamon has no accent setting, so it is ignored there. On Ubuntu it also colours the text-mode boot screen. | `#rrggbb`, for example `"#e0661f"`. **Put it in quotes**: YAML treats an unquoted `#` as the start of a comment. |
 
 Paths are relative to the spec file. If the spec is `examples/mydistro.yaml`, then `assets/mydistro/logo.png` means `examples/assets/mydistro/logo.png`.
@@ -136,9 +136,9 @@ For the logo, a simple shape with a transparent background reads best at small s
 | About screen and `/etc/os-release` | Your name, version, id and logo. `PRETTY_NAME` reads like `Lawn Darts Linux 0.1 (based on Ubuntu 26.04.1 LTS)`. |
 | Disk label of the DVD or USB stick | Your name and version in capitals, for example `LAWN_DARTS_LINUX_0_1` |
 | GNOME login screen | Your logo |
-| Cinnamon menu button | Your logo |
+| KDE application launcher, Cinnamon menu button | Your logo |
 
-Some upstream logos remain in a few places; see [[Known Limitations]].
+Ubuntu's and Fedora's own logos are their trademarks, so linuxlive replaces them: Fedora builds use Fedora's neutral `generic-logos` package, and on Ubuntu the dock's Show Apps button uses GNOME's grid icon instead of the Ubuntu logo. Text consoles greet with your distro's name too. The `PRETTY_NAME` still says which base your distro is built on.
 
 ## Common errors
 
