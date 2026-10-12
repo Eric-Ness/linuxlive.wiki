@@ -27,10 +27,11 @@ The name appears in the boot menu, on the boot splash, in the About screen and i
 
 | What you have | Route | What it costs |
 | --- | --- | --- |
-| A GitHub account, and Python on any computer (Windows, macOS or Linux) | [[Building with GitHub Actions]]: your own fork of the repository builds and boot-tests the ISO on GitHub's machines | Free in a public fork |
+| A GitHub account and a web browser | **The template** [linuxlive-distro](https://github.com/Eric-Ness/linuxlive-distro): click *Use this template*, edit one file, and GitHub builds and boot-tests your ISO. See [[Getting Started]]. | Free in a public repository |
+| A GitHub account, git and Python, and changes to make to linuxlive itself | A fork of this repository; see [[Building with GitHub Actions]] | Free in a public fork |
 | A Linux PC or server with root access, podman and about 30 GB of free disk | [[Building Locally]] | Your own machine's time |
 
-Most people should start with GitHub Actions. You don't need Linux, and your ISO is boot-tested in five firmware and media combinations before you download it.
+Most people should start with the template. You don't need Linux or any installs, and your ISO is boot-tested in five firmware and media combinations before you download it.
 
 ## Read in this order
 

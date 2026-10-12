@@ -10,7 +10,7 @@ linuxlive is early. Everything below is known; nothing here needs reporting agai
 | **Customisation is desktop, apps and branding** | You can't choose the kernel, add distribution packages, change default settings beyond the branding, or bundle your own scripts or files. Kernel choice and shared scripts are planned. |
 | **20 apps in the catalog** | Only apps listed in the catalog can go in a spec. New apps are easy to add; see [Writing a Spec: Apps](Writing-a-Spec#apps). |
 | **Big ISOs** | The example ISOs are 2.7 to 2.9 GiB on Ubuntu and 4 to 4.5 GiB on Fedora. The Fedora KDE example doesn't fit on a single-layer DVD (4.7 GB), so use a USB stick. |
-| **GitHub keeps ISOs for one day** | ISOs from GitHub Actions must be downloaded within a day. linuxlive.com doesn't host ISOs yet. |
+| **GitHub keeps ISOs for a limited time** | A build from the template keeps its ISO for 7 days (you can change that); the project's own CI keeps them for one day. linuxlive.com doesn't host ISOs yet. |
 
 ## Not tested yet
 
@@ -37,4 +37,4 @@ linuxlive is early. Everything below is known; nothing here needs reporting agai
 
 ## Planned
 
-Roughly in order: installers for both bases, removing the remaining upstream logos, presets (ready-made app sets), a reusable GitHub workflow and template repository so you don't need to fork, and the linuxlive.com website with a builder and a library of distros. Kernel and init choice come later.
+Roughly in order: downloadable example ISOs on linuxlive.com, installers for both bases, removing the remaining upstream logos, presets (ready-made app sets), and accounts on linuxlive.com so people can publish their distros to its Library. Kernel and init choice come later.
