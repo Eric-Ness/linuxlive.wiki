@@ -104,7 +104,7 @@ Every build uploads these, whether it passed or not:
 
 | Artifact | Kept | Contents |
 | --- | --- | --- |
-| `iso-<name>` | 7 days by default (`iso-retention-days`) | the ISO and its SHA-256 checksum |
+| `iso-<name>` | 7 days by default (`iso-retention-days`) | the ISO, its SHA-256 checksum and its package list (`<name>.iso.packages`: each package, its version and its source package) |
 | `results-<name>` | 14 days | `meta.json` (commits of your repository and of linuxlive, and the base), `iso.json` (the inspect report), and for each boot mode `modes/<mode>/`: `result.json`, the serial console log and, for `uefi-usb`, screenshots of the desktop |
 
 Artifacts can only be downloaded while signed in to GitHub. Save the ISO somewhere of your own to keep it longer. GitHub releases are no help here: a release file must be under 2 GiB, and ISOs are 2.7 to 4.5 GiB.
