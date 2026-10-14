@@ -30,7 +30,7 @@ concurrency:
 
 jobs:
   build:
-    uses: Eric-Ness/linuxlive/.github/workflows/build.yml@v0.4.1
+    uses: Eric-Ness/linuxlive/.github/workflows/build.yml@v0.4.2
     with:
       spec: linuxlive.yaml
       publish-image: true
@@ -40,7 +40,7 @@ Every push to `main` builds, except one that only changes `README.md`. **Run wor
 
 ### Versions
 
-`@v0.4.1` picks the release of linuxlive to build with. It fixes both the workflow and the pipeline it runs, so a build stays reproducible until you change it. To move to a newer release, change the tag in `.github/workflows/build.yml` and commit. The [releases page](https://github.com/Eric-Ness/linuxlive/releases) lists what changed.
+`@v0.4.2` picks the release of linuxlive to build with. It fixes both the workflow and the pipeline it runs, so a build stays reproducible until you change it. To move to a newer release, change the tag in `.github/workflows/build.yml` and commit. The [releases page](https://github.com/Eric-Ness/linuxlive/releases) lists what changed.
 
 ### Workflow inputs
 
@@ -67,7 +67,7 @@ jobs:
       fail-fast: false
       matrix:
         spec: [kiosk.yaml, classroom.yaml]
-    uses: Eric-Ness/linuxlive/.github/workflows/build.yml@v0.4.1
+    uses: Eric-Ness/linuxlive/.github/workflows/build.yml@v0.4.2
     with:
       spec: ${{ matrix.spec }}
 ```
