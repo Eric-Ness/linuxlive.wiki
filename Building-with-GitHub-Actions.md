@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 concurrency:
   group: build-${{ github.ref }}
@@ -29,16 +30,17 @@ concurrency:
 
 jobs:
   build:
-    uses: Eric-Ness/linuxlive/.github/workflows/build.yml@v0.2.0
+    uses: Eric-Ness/linuxlive/.github/workflows/build.yml@v0.3.0
     with:
       spec: linuxlive.yaml
+      publish-image: true
 ```
 
 Every push to `main` builds, except one that only changes `README.md`. **Run workflow** on the Actions tab builds by hand. A newer push cancels a build still running.
 
 ### Versions
 
-`@v0.2.0` picks the release of linuxlive to build with. It fixes both the workflow and the pipeline it runs, so a build stays reproducible until you change it. To move to a newer release, change the tag in `.github/workflows/build.yml` and commit. The [releases page](https://github.com/Eric-Ness/linuxlive/releases) lists what changed.
+`@v0.3.0` picks the release of linuxlive to build with. It fixes both the workflow and the pipeline it runs, so a build stays reproducible until you change it. To move to a newer release, change the tag in `.github/workflows/build.yml` and commit. The [releases page](https://github.com/Eric-Ness/linuxlive/releases) lists what changed.
 
 ### Workflow inputs
 
@@ -50,6 +52,7 @@ Set these under `with:`. All of them are optional.
 | `name` | the spec's `id` | Base name of the ISO and the artifacts: `<name>.iso`, `iso-<name>`, `results-<name>`. Letters, digits, `.`, `-` and `_`. |
 | `keep-iso` | `true` | Upload the ISO as an artifact. Set it to `false` to keep only the test results. |
 | `iso-retention-days` | `7` | Days GitHub keeps the ISO artifact. |
+| `publish-image` | `false` | Fedora bases: push the system image to your repository's packages on ghcr.io (needs `packages: write`), tagged `:latest` once the build passes. The Fedora installer installs from it and installed systems update from it, so without it a Fedora-based ISO cannot install. Ubuntu bases ignore it. |
 | `linuxlive-repository` | `Eric-Ness/linuxlive` | Where the pipeline comes from. Change it only to test a fork of linuxlive. |
 | `linuxlive-ref` | the release in the `@` tag | Pipeline version: a tag, branch or commit of `linuxlive-repository`. |
 
@@ -64,7 +67,7 @@ jobs:
       fail-fast: false
       matrix:
         spec: [kiosk.yaml, classroom.yaml]
-    uses: Eric-Ness/linuxlive/.github/workflows/build.yml@v0.2.0
+    uses: Eric-Ness/linuxlive/.github/workflows/build.yml@v0.3.0
     with:
       spec: ${{ matrix.spec }}
 ```
