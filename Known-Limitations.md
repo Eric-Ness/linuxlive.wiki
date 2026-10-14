@@ -8,7 +8,7 @@ linuxlive is early. Everything below is known; nothing here needs reporting agai
 | **Fedora-based installs need the internet** | They install the system image the build published to ghcr.io (`publish-image: true`), and installed systems update from it. A build that didn't publish its image can't install. Ubuntu-based ISOs install offline. |
 | **Nothing is saved in the live session** | There's no persistent storage. Files, settings and apps added in the live session are gone after shutdown; install to keep them. |
 | **64-bit Intel and AMD only** | No ARM builds. Macs with Apple silicon can't boot the ISOs. |
-| **Customisation is desktop, apps and branding** | You can't choose the kernel, add distribution packages, change default settings beyond the branding, or bundle your own scripts or files. Kernel choice and shared scripts are planned. |
+| **No kernel choice** | Each base brings its own kernel. Beyond the desktop, apps and branding, you change the rest with [extras](Writing-a-Spec#extras-your-own-packages-files-scripts-and-code): packages, files, scripts and GitHub code. |
 | **20 apps in the catalog** | Only apps listed in the catalog can go in a spec. New apps are easy to add; see [Writing a Spec: Apps](Writing-a-Spec#apps). |
 | **Big ISOs** | The example ISOs are 2.7 to 2.9 GiB on Ubuntu and 4 to 4.5 GiB on Fedora. The Fedora KDE example doesn't fit on a single-layer DVD (4.7 GB), so use a USB stick. |
 | **GitHub keeps ISOs for a limited time** | A build from the template keeps its ISO for 7 days (you can change that). linuxlive.com hosts the examples' and the Library's ISOs. |
@@ -34,4 +34,4 @@ linuxlive is early. Everything below is known; nothing here needs reporting agai
 
 ## Planned
 
-Roughly in order: "Build it for me" (linuxlive.com builds a distro without a GitHub repository of your own), a Workshop for your own scripts and files, presets (ready-made app sets), and ARM64. Kernel and init choice come later.
+Roughly in order: "Build it for me" (linuxlive.com builds a distro without a GitHub repository of your own), presets (ready-made app sets), and ARM64. Kernel and init choice come later.

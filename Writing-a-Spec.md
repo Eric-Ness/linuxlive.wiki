@@ -140,6 +140,45 @@ For the logo, a simple shape with a transparent background reads best at small s
 
 Ubuntu's and Fedora's own logos are their trademarks, so linuxlive replaces them: Fedora builds use Fedora's neutral `generic-logos` package, and on Ubuntu the dock's Show Apps button uses GNOME's grid icon instead of the Ubuntu logo. Text consoles greet with your distro's name too. The `PRETTY_NAME` still says which base your distro is built on.
 
+## Extras: your own packages, files, scripts and code
+
+Since linuxlive v0.4.0 a spec can add things of its own. All four are optional; the Workshop's Extras step on linuxlive.com writes them for you.
+
+```yaml
+packages:            # from the base's own archive (apt on Ubuntu, dnf on Fedora)
+  - htop
+files:               # copied into the system, under /etc or /usr
+  - src: files/motd
+    dest: /etc/motd
+    mode: "0644"     # optional; "0755" for a program
+scripts:
+  build:             # as root while the image is built, with the network
+    - scripts/build.sh
+  first-boot:        # once, as root, on an installed computer before its login screen
+    - scripts/first-boot.sh
+  first-login:       # once for each user at their first login, as that user
+    - scripts/first-login.sh
+repos:               # GitHub code, fetched at an exact commit
+  - url: https://github.com/owner/name
+    commit: 3f2a9c1e5b7d4e8a9c217d4e5f6a8b904c1d2e3f
+    run: make install PREFIX=/usr
+```
+
+| Field | When it runs | Rules |
+| --- | --- | --- |
+| `packages` | In the build, after the desktop and before your files | Names from Ubuntu's or Fedora's archive; they differ between the two (`vim` on Ubuntu, `vim-enhanced` on Fedora). At most 100. |
+| `files` | Copied with linuxlive's own files | Under `/etc` or `/usr`, and not over a file linuxlive writes (`/etc/linuxlive`, `/usr/lib/linuxlive`, `/usr/libexec/linuxlive`, `os-release`). On Fedora, not `/usr/local` (it lives in `/var` there). The source must be inside the spec's folder. 20 MB in all. |
+| `scripts.build` | In the build, after `repos`, before linuxlive's own last step | Root, network on, working directory the scripts' folder. The distro's settings are in `LL_NAME`, `LL_ID`, `LL_VERSION`, `LL_BASE` and `LL_DESKTOP`. A failing script fails the build. |
+| `repos` | In the build, before `scripts.build` | A public GitHub repository and a full 40-character commit. `run` runs as root in the unpacked source. Each repo and commit is added to the ISO's package list, so its source can be found. |
+| `scripts.first-boot` | Once, on an installed computer, before its login screen, with the network | Root. A failing script is logged in `/var/lib/linuxlive/first-boot.log`; the others still run. Not in the live session. |
+| `scripts.first-login` | Once for each user, at their first login; in the live session, at every start | That user, in their home folder. Logged in `~/.local/state/linuxlive/first-login.log`. |
+
+Scripts run in the order listed. Start each with `#!/bin/sh` (or `#!/bin/bash`) and `set -eu`. On Fedora the system is an image: a build script can write to `/usr` and `/etc`, but anything it puts in `/var`, `/home` or `/usr/local` is not kept.
+
+linuxlive's own branding, installer and boot checks run after your build steps, and the CI checks each extra: every package is installed, every file has your contents, and every script ran and succeeded, in the live session and on the installed disk.
+
+Scripts and repos run as root on every computer that installs your distro. Read them through before you share it. The [Library](https://github.com/Eric-Ness/linuxlive-library) reviews every line before it publishes a distro with code of its own, and linuxlive.com's coming Build it for me takes specs without scripts or repos.
+
 ## Common errors
 
 | Message | Fix |
